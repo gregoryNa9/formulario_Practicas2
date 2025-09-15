@@ -1,4 +1,4 @@
-const Evento = require("../models/evento");
+const Evento = require("../models/Evento");
 
 // Crear un nuevo evento
 exports.crearEvento = async (req, res) => {

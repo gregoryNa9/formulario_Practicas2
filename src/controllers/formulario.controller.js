@@ -1,6 +1,6 @@
 const Formulario = require("../models/Formulario");
 
-// Obtener todos los registros
+// Listar formularios
 exports.getAll = async (req, res) => {
     try {
         const data = await Formulario.findAll();
@@ -10,32 +10,28 @@ exports.getAll = async (req, res) => {
     }
 };
 
-// Crear un nuevo registro
+// Crear formulario
 exports.create = async (req, res) => {
     try {
-        const data = await Formulario.create(req.body);
+        const { id_evento, nombre, empresa, correo, telefono, cargo, direccion, sector } = req.body;
+
+        if (!id_evento) {
+            return res.status(400).json({ message: "id_evento es obligatorio" });
+        }
+
+        const data = await Formulario.create({
+            id_evento,
+            nombre,
+            empresa,
+            correo,
+            telefono,
+            cargo,
+            direccion,
+            sector,
+        });
+
         res.status(201).json({ message: "Formulario registrado con éxito", data });
     } catch (error) {
         res.status(400).json({ message: "Error al registrar formulario", error });
-    }
-};
-
-// Actualizar un registro
-exports.update = async (req, res) => {
-    try {
-        await Formulario.update(req.body, { where: { id_formulario: req.params.id } });
-        res.json({ message: "Formulario actualizado con éxito" });
-    } catch (error) {
-        res.status(400).json({ message: "Error al actualizar formulario", error });
-    }
-};
-
-// Eliminar un registro
-exports.delete = async (req, res) => {
-    try {
-        await Formulario.destroy({ where: { id_formulario: req.params.id } });
-        res.json({ message: "Formulario eliminado con éxito" });
-    } catch (error) {
-        res.status(400).json({ message: "Error al eliminar formulario", error });
     }
 };
